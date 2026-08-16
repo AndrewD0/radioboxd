@@ -1,0 +1,118 @@
+/* ── Design tokens ─────────────────────────────────────────────────────
+   Dark palette built around a deep purple accent. Every colour in the app
+   comes from a token here, so retheming is a single-file change.
+   ─────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Surfaces — near-black with a violet cast rather than neutral grey */
+  --bg: #0c0910;
+  --surface: #161020;
+  --surface-2: #1e1630;
+  --surface-3: #271d3d;
+  --hairline: #2e2444;
+
+  /* Deep purple accent ramp */
+  --accent-deep: #4c1d95;
+  --accent: #7c3aed;
+  --accent-bright: #9d6bff;
+  --accent-soft: #c4b5fd;
+  --accent-wash: rgba(124, 58, 237, 0.14);
+  --accent-glow: rgba(124, 58, 237, 0.42);
+
+  /* Type */
+  --text: #f4f1f9;
+  --text-dim: #b3a8c7;
+  --text-faint: #7d7192;
+
+  --danger: #f4718b;
+
+  /* Mobile-first sizing */
+  --tap: 44px; /* minimum touch target */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --nav-h: 68px;
+
+  --font: 'Inter', 'Segoe UI Variable Display', 'Segoe UI', system-ui,
+    -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 14px 40px rgba(0, 0, 0, 0.65);
+
+  /* Respected on notched phones; resolves to 0 on desktop */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+/* Touch-friendly defaults that also behave on desktop */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Slim scrollbar; invisible on mobile where it does not apply */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
